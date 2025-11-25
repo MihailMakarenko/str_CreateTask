@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Создание новой заявки</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f7fa;
+        color: #333;
+      }
+
+      /* Header */
+      header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px 30px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .logo-icon {
+        font-size: 32px;
+      }
+
+      .logo-text h1 {
+        font-size: 22px;
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .logo-text p {
+        font-size: 12px;
+        opacity: 0.9;
+        margin: 2px 0 0 0;
+      }
+
+      .header-back {
+        color: white;
+        cursor: pointer;
+        font-size: 24px;
+        transition: opacity 0.3s;
+      }
+
+      .header-back:hover {
+        opacity: 0.8;
+      }
+
+      /* Container */
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      /* Breadcrumb */
+      .breadcrumb {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 13px;
+        color: #6c757d;
+        margin-bottom: 30px;
+      }
+
+      .breadcrumb a {
+        color: #007bff;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .breadcrumb a:hover {
+        color: #0056b3;
+        text-decoration: underline;
+      }
+
+      /* Page Title */
+      .page-header {
+        margin-bottom: 30px;
+      }
+
+      .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .page-subtitle {
+        font-size: 14px;
+        color: #6c757d;
+      }
+
+      /* Notifications */
+      .notification {
+        padding: 14px 16px;
+        border-radius: 6px;
+        margin-bottom: 25px;
+        display: none;
+        animation: slideDown 0.3s ease;
+        border-left: 4px solid;
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-10px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .notification.show {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .notification.success {
+        background-color: #d4edda;
+        color: #155724;
+        border-left-color: #28a745;
+      }
+
+      .notification.error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border-left-color: #dc3545;
+      }
+
+      .notification.info {
+        background-color: #d1ecf1;
+        color: #0c5460;
+        border-left-color: #17a2b8;
+      }
+
+      /* Form Card */
+      .form-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+      }
+
+      /* Form Sections */
+      .form-section {
+        margin-bottom: 35px;
+      }
+
+      .form-section:last-child {
+        margin-bottom: 0;
+      }
+
+      .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+      }
+
+      /* Form Row */
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 25px;
+      }
+
+      .form-row.full {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row.triple {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      /* Form Group */
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .required {
+        color: #dc3545;
+        margin-left: 4px;
+      }
+
+      .label-hint {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 12px;
+        color: #6c757d;
+        font-weight: 400;
+      }
+
+      /* Input Fields */
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="file"],
+      select,
+      textarea {
+        padding: 11px 14px;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        background-color: white;
+      }
+
+      input[type="text"]:focus,
+      input[type="email"]:focus,
+      input[type="tel"]:focus,
+      input[type="file"]:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+      }
+
+      input.error,
+      select.error,
+      textarea.error {
+        border-color: #dc3545;
+        background-color: #fff5f5;
+      }
+
+      input.error:focus,
+      select.error:focus,
+      textarea.error:focus {
+        box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1);
+      }
+
+      input.success,
+      select.success,
+      textarea.success {
+        border-color: #28a745;
+        background-color: #f5fff5;
+      }
+
+      input.success:focus,
+      select.success:focus,
+      textarea.success:focus {
+        box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.1);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 120px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #aaa;
+      }
+
+      /* Field Error */
+      .field-error {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 6px;
+        display: none;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .field-error.show {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Field Helper */
+      .field-helper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: #6c757d;
+        margin-top: 6px;
+      }
+
+      .char-counter {
+        font-weight: 600;
+      }
+
+      .char-counter.warning {
+        color: #ff9800;
+      }
+
+      .char-counter.error {
+        color: #dc3545;
+      }
+
+      /* File Upload */
+      .file-upload-wrapper {
+        position: relative;
+      }
+
+      input[type="file"] {
+        display: none;
+      }
+
+      .file-upload-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 30px;
+        border: 2px dashed #ddd;
+        border-radius: 6px;
+        background-color: #f8f9fa;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+      }
+
+      .file-upload-label:hover {
+        border-color: #007bff;
+        background-color: #f0f7ff;
+      }
+
+      .file-upload-label.dragover {
+        border-color: #007bff;
+        background-color: #f0f7ff;
+        box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+      }
+
+      .file-upload-icon {
+        font-size: 32px;
+      }
+
+      .file-upload-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .file-upload-main {
+        font-weight: 600;
+        color: #333;
+      }
+
+      .file-upload-hint {
+        font-size: 12px;
+        color: #6c757d;
+        margin-top: 4px;
+      }
+
+      /* File List */
+      .file-list {
+        margin-top: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .file-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px;
+        background-color: #f8f9fa;
+        border-radius: 6px;
+        border: 1px solid #e0e0e0;
+      }
+
+      .file-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+      }
+
+      .file-icon {
+        font-size: 20px;
+      }
+
+      .file-details {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .file-name {
+        font-weight: 600;
+        color: #333;
+        font-size: 14px;
+      }
+
+      .file-size {
+        font-size: 12px;
+        color: #6c757d;
+      }
+
+      .file-remove {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: background-color 0.3s;
+      }
+
+      .file-remove:hover {
+        background-color: #c82333;
+      }
+
+      /* Autocomplete */
+      .autocomplete-wrapper {
+        position: relative;
+      }
+
+      .autocomplete-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: white;
+        border: 1px solid #ddd;
+        border-top: none;
+        border-radius: 0 0 6px 6px;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 10;
+        display: none;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .autocomplete-list.show {
+        display: block;
+      }
+
+      .autocomplete-item {
+        padding: 10px 14px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        font-size: 14px;
+      }
+
+      .autocomplete-item:hover {
+        background-color: #f0f0f0;
+      }
+
+      .autocomplete-item.selected {
+        background-color: #e7f3ff;
+        color: #007bff;
+      }
+
+      /* Buttons */
+      .form-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px solid #f0f0f0;
+        justify-content: flex-end;
+      }
+
+      button {
+        padding: 11px 24px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .btn-primary {
+        background-color: #007bff;
+        color: white;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background-color: #0056b3;
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .btn-primary:active:not(:disabled) {
+        transform: translateY(0);
+      }
+
+      .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background-color: #545b62;
+        box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      /* Loader */
+      .loader {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top: 2px solid white;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-right: 8px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        animation: fadeIn 0.3s ease;
+      }
+
+      .modal.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        max-width: 400px;
+        width: 90%;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        animation: slideUp 0.3s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .modal-header h2 {
+        color: #333;
+        font-size: 20px;
+        margin: 0 0 15px 0;
+      }
+
+      .modal-body {
+        margin-bottom: 25px;
+        color: #6c757d;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .modal-footer {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+      }
+
+      .btn-cancel {
+        background-color: #6c757d;
+        color: white;
+      }
+
+      .btn-cancel:hover {
+        background-color: #545b62;
+      }
+
+      .btn-confirm {
+        background-color: #dc3545;
+        color: white;
+      }
+
+      .btn-confirm:hover {
+        background-color: #c82333;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .container {
+          padding: 20px 10px;
+        }
+
+        .form-card {
+          padding: 20px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .form-row.triple {
+          grid-template-columns: 1fr;
+        }
+
+        .form-actions {
+          flex-direction: column-reverse;
+        }
+
+        button {
+          width: 100%;
+        }
+
+        .page-title {
+          font-size: 22px;
+        }
+
+        .header-content {
+          gap: 10px;
+        }
+
+        .logo-text h1 {
+          font-size: 18px;
+        }
+      }
+
+      /* Success State */
+      .form-success {
+        animation: success 0.6s ease;
+      }
+
+      @keyframes success {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.02);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo-icon">📋</div>
+          <div class="logo-text">
+            <h1>Система заявок</h1>
+            <p>Создание новой заявки</p>
+          </div>
+        </div>
+        <div class="header-back" onclick="goBack()" title="Вернуться назад">
+          ← Назад
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <a href="/dashboard">Личный кабинет</a>
+        <span>/</span>
+        <a href="/requests">Мои заявки</a>
+        <span>/</span>
+        <span>Создание заявки</span>
+      </div>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">Создание новой заявки</h1>
+        <p class="page-subtitle">
+          Заполните все необходимые поля для создания заявки
+        </p>
+      </div>
+
+      <!-- Notification -->
+      <div id="notification" class="notification"></div>
+
+      <!-- Form -->
+      <form
+        id="requestForm"
+        onsubmit="handleFormSubmit(event)"
+        class="form-card"
+      >
+        <!-- Problem Details Section -->
+        <div class="form-section">
+          <div class="section-title">📝 Описание проблемы</div>
+
+          <div class="form-row full">
+            <div class="form-group">
+              <label for="description">
+                Описание
+                <span class="required">*</span>
+              </label>
+              <textarea
+                id="description"
+                name="description"
+                placeholder="Подробно опишите вашу проблему..."
+                onblur="validateField('description')"
+                oninput="updateCharCounter('description')"
+              ></textarea>
+              <div class="field-helper">
+                <div class="char-counter" id="charCounter">0 / 1000</div>
+              </div>
+              <div class="field-error" id="descriptionError"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="problemType">
+                Тип проблемы
+                <span class="required">*</span>
+              </label>
+              <select
+                id="problemType"
+                name="problemType"
+                onchange="validateField('problemType')"
+              >
+                <option value="">Выберите тип проблемы</option>
+                <option value="equipment">Оборудование</option>
+                <option value="software">ПО</option>
+                <option value="network">Сеть</option>
+                <option value="access">Доступ</option>
+                <option value="other">Другое</option>
+              </select>
+              <div class="field-error" id="problemTypeError"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="priority">
+                Приоритет
+                <span class="required">*</span>
+              </label>
+              <select
+                id="priority"
+                name="priority"
+                onchange="validateField('priority')"
+              >
+                <option value="">Выберите приоритет</option>
+                <option value="low">Низкий</option>
+                <option value="medium">Средний</option>
+                <option value="high">Высокий</option>
+              </select>
+              <div class="field-error" id="priorityError"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="location">
+                Местоположение
+                <span class="required">*</span>
+              </label>
+              <div class="autocomplete-wrapper">
+                <input
+                  type="text"
+                  id="location"
+                  name="location"
+                  placeholder="Введите местоположение..."
+                  autocomplete="off"
+                  oninput="handleLocationInput()"
+                  onblur="validateField('location')"
+                />
+                <div class="autocomplete-list" id="locationList"></div>
+              </div>
+              <div class="field-error" id="locationError"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attachments Section -->
+        <div class="form-section">
+          <div class="section-title">📸 Вложения</div>
+
+          <div class="form-row full">
+            <div class="form-group">
+              <label for="photos">
+                Фотографии
+                <span class="label-hint"
+                  >(макс. 5 файлов, 5MB каждый, форматы: JPG, PNG, GIF)</span
+                >
+              </label>
+              <div class="file-upload-wrapper">
+                <input
+                  type="file"
+                  id="photos"
+                  name="photos"
+                  multiple
+                  accept=".jpg,.jpeg,.png,.gif"
+                  onchange="handleFileUpload()"
+                />
+                <label
+                  for="photos"
+                  class="file-upload-label"
+                  id="fileUploadLabel"
+                  ondrop="handleDrop(event)"
+                  ondragover="handleDragOver(event)"
+                  ondragleave="handleDragLeave(event)"
+                >
+                  <div class="file-upload-icon">📷</div>
+                  <div class="file-upload-text">
+                    <div class="file-upload-main">
+                      Нажмите для загрузки или перетащите файлы
+                    </div>
+                    <div class="file-upload-hint">
+                      JPG, PNG, GIF до 5MB каждый
+                    </div>
+                  </div>
+                </label>
+              </div>
+              <div class="field-error" id="photosError"></div>
+              <div class="file-list" id="fileList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button
+            type="button"
+            class="btn-secondary"
+            onclick="handleCancel()"
+            title="Отменить"
+          >
+            Отмена
+          </button>
+          <button
+            type="submit"
+            class="btn-primary"
+            id="submitBtn"
+            title="Сохранить заявку"
+          >
+            ✓ Сохранить
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Cancel Confirmation Modal -->
+    <div id="cancelModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>⚠️ Отмена создания заявки</h2>
+        </div>
+        <div class="modal-body">
+          Все несохраненные данные будут потеряны. Вы уверены, что хотите
+          отменить?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="closeCancelModal()">
+            Нет, продолжить
+          </button>
+          <button type="button" class="btn-confirm" onclick="confirmCancel()">
+            Да, отменить
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Locations data
+      const locations = [
+        "Офис главный",
+        "Офис филиал 1",
+        "Офис филиал 2",
+        "Сервер-комната",
+        "Рабочий кабинет 1",
+        "Рабочий кабинет 2",
+        "Конференц-зал",
+        "Хранилище данных",
+        "IT отдел",
+        "Приемная",
+      ];
+
+      let uploadedFiles = [];
+      let selectedLocation = null;
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        initializeForm();
+      });
+
+      // Initialize form
+      function initializeForm() {
+        const form = document.getElementById("requestForm");
+        form.addEventListener("change", function () {
+          // Track form changes
+        });
+      }
+
+      // Validate field
+      function validateField(fieldName) {
+        const field = document.getElementById(fieldName);
+        const value = field ? field.value.trim() : "";
+        const errorElement = document.getElementById(`${fieldName}Error`);
+
+        let error = null;
+
+        switch (fieldName) {
+          case "description":
+            error = validateDescription(value);
+            break;
+          case "problemType":
+            error = validateProblemType(value);
+            break;
+          case "priority":
+            error = validatePriority(value);
+            break;
+          case "location":
+            error = validateLocation(value);
+            break;
+        }
+
+        if (error) {
+          showFieldError(fieldName, error);
+          return false;
+        } else {
+          clearFieldError(fieldName);
+          return true;
+        }
+      }
+
+      // Validate description
+      function validateDescription(value) {
+        if (value === "") {
+          return "Описание не может быть пустым";
+        }
+
+        if (value.length < 10) {
+          return "Описание должно содержать минимум 10 символов";
+        }
+
+        if (value.length > 1000) {
+          return "Описание должно содержать максимум 1000 символов";
+        }
+
+        return null;
+      }
+
+      // Validate problem type
+      function validateProblemType(value) {
+        if (value === "") {
+          return "Выберите тип проблемы";
+        }
+
+        const validTypes = [
+          "equipment",
+          "software",
+          "network",
+          "access",
+          "other",
+        ];
+        if (!validTypes.includes(value)) {
+          return "Выберите корректный тип проблемы";
+        }
+
+        return null;
+      }
+
+      // Validate priority
+      function validatePriority(value) {
+        if (value === "") {
+          return "Выберите приоритет";
+        }
+
+        const validPriorities = ["low", "medium", "high"];
+        if (!validPriorities.includes(value)) {
+          return "Выберите корректный приоритет";
+        }
+
+        return null;
+      }
+
+      // Validate location
+      function validateLocation(value) {
+        if (value === "") {
+          return "Выберите местоположение";
+        }
+
+        if (!locations.includes(value)) {
+          return "Выберите местоположение из предложенного списка";
+        }
+
+        return null;
+      }
+
+      // Show field error
+      function showFieldError(fieldName, message) {
+        const field = document.getElementById(fieldName);
+        const errorElement = document.getElementById(`${fieldName}Error`);
+
+        if (field) {
+          field.classList.add("error");
+          field.classList.remove("success");
+        }
+
+        if (errorElement) {
+          errorElement.textContent = message;
+          errorElement.classList.add("show");
+        }
+      }
+
+      // Clear field error
+      function clearFieldError(fieldName) {
+        const field = document.getElementById(fieldName);
+        const errorElement = document.getElementById(`${fieldName}Error`);
+
+        if (field && field.value.trim() !== "") {
+          field.classList.remove("error");
+          field.classList.add("success");
+        }
+
+        if (errorElement) {
+          errorElement.classList.remove("show");
+          errorElement.textContent = "";
+        }
+      }
+
+      // Update character counter
+      function updateCharCounter(fieldName) {
+        const field = document.getElementById(fieldName);
+        const length = field.value.length;
+        const counter = document.getElementById("charCounter");
+
+        counter.textContent = `${length} / 1000`;
+
+        if (length > 900) {
+          counter.classList.add("warning");
+        } else {
+          counter.classList.remove("warning");
+        }
+
+        if (length > 1000) {
+          counter.classList.add("error");
+        } else {
+          counter.classList.remove("error");
+        }
+      }
+
+      // Handle location input (autocomplete)
+      function handleLocationInput() {
+        const input = document.getElementById("location");
+        const list = document.getElementById("locationList");
+        const value = input.value.toLowerCase().trim();
+
+        if (value === "") {
+          list.classList.remove("show");
+          selectedLocation = null;
+          return;
+        }
+
+        const filtered = locations.filter((loc) =>
+          loc.toLowerCase().includes(value)
+        );
+
+        if (filtered.length > 0) {
+          list.innerHTML = filtered
+            .map(
+              (location, index) => `
+                    <div class="autocomplete-item" onclick="selectLocation('${location}')">
+                        ${location}
+                    </div>
+                `
+            )
+            .join("");
+          list.classList.add("show");
+        } else {
+          list.classList.remove("show");
+        }
+      }
+
+      // Select location
+      function selectLocation(location) {
+        document.getElementById("location").value = location;
+        selectedLocation = location;
+        document.getElementById("locationList").classList.remove("show");
+        clearFieldError("location");
+      }
+
+      // Handle file upload
+      function handleFileUpload() {
+        const input = document.getElementById("photos");
+        const files = Array.from(input.files);
+
+        if (files.length > 5) {
+          showNotification("Максимум 5 файлов", "error");
+          input.value = "";
+          return;
+        }
+
+        uploadedFiles = [];
+        const errors = [];
+
+        files.forEach((file) => {
+          // Check file type
+          if (!["image/jpeg", "image/png", "image/gif"].includes(file.type)) {
+            errors.push(`${file.name}: неподдерживаемый формат`);
+            return;
+          }
+
+          // Check file size (5MB)
+          if (file.size > 5 * 1024 * 1024) {
+            errors.push(`${file.name}: файл слишком большой`);
+            return;
+          }
+
+          uploadedFiles.push(file);
+        });
+
+        if (errors.length > 0) {
+          showNotification(errors.join("; "), "error");
+          input.value = "";
+          uploadedFiles = [];
+        }
+
+        renderFileList();
+      }
+
+      // Handle drag over
+      function handleDragOver(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        document.getElementById("fileUploadLabel").classList.add("dragover");
+      }
+
+      // Handle drag leave
+      function handleDragLeave(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        document.getElementById("fileUploadLabel").classList.remove("dragover");
+      }
+
+      // Handle drop
+      function handleDrop(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        document.getElementById("fileUploadLabel").classList.remove("dragover");
+
+        const files = Array.from(event.dataTransfer.files);
+        const input = document.getElementById("photos");
+
+        // Create DataTransfer to set files
+        const dataTransfer = new DataTransfer();
+        files.forEach((file) => dataTransfer.items.add(file));
+        input.files = dataTransfer.files;
+
+        handleFileUpload();
+      }
+
+      // Render file list
+      function renderFileList() {
+        const fileList = document.getElementById("fileList");
+
+        if (uploadedFiles.length === 0) {
+          fileList.innerHTML = "";
+          return;
+        }
+
+        fileList.innerHTML = uploadedFiles
+          .map(
+            (file, index) => `
+                <div class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon">📄</div>
+                        <div class="file-details">
+                            <div class="file-name">${file.name}</div>
+                            <div class="file-size">${formatFileSize(
+                              file.size
+                            )}</div>
+                        </div>
+                    </div>
+                    <button type="button" class="file-remove" onclick="removeFile(${index})">
+                        Удалить
+                    </button>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      // Remove file
+      function removeFile(index) {
+        uploadedFiles.splice(index, 1);
+        renderFileList();
+
+        // Reset input
+        const input = document.getElementById("photos");
+        const dataTransfer = new DataTransfer();
+        uploadedFiles.forEach((file) => dataTransfer.items.add(file));
+        input.files = dataTransfer.files;
+      }
+
+      // Format file size
+      function formatFileSize(bytes) {
+        if (bytes === 0) return "0 Bytes";
+        const k = 1024;
+        const sizes = ["Bytes", "KB", "MB"];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return (
+          Math.round((bytes / Math.pow(k, i)) * 100) / 100 + " " + sizes[i]
+        );
+      }
+
+      // Validate entire form
+      function validateForm() {
+        const fields = ["description", "problemType", "priority", "location"];
+        let isValid = true;
+
+        for (const fieldName of fields) {
+          if (!validateField(fieldName)) {
+            isValid = false;
+          }
+        }
+
+        return isValid;
+      }
+
+      // Handle form submit
+      async function handleFormSubmit(event) {
+        event.preventDefault();
+
+        if (!validateForm()) {
+          showNotification("Пожалуйста, исправьте ошибки в форме", "error");
+          return;
+        }
+
+        // Disable button
+        const submitBtn = document.getElementById("submitBtn");
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span class="loader"></span>Сохраняем...`;
+
+        try {
+          // Simulate network delay
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+
+          // Collect form data
+          const formData = {
+            description: document.getElementById("description").value.trim(),
+            problemType: document.getElementById("problemType").value,
+            priority: document.getElementById("priority").value,
+            location: document.getElementById("location").value,
+            files: uploadedFiles.length,
+          };
+
+          console.log("Submitting request:", formData);
+
+          showNotification("Заявка успешно создана!", "success");
+          document.querySelector(".form-card").classList.add("form-success");
+
+          setTimeout(() => {
+            // window.location.href = '/requests';
+            alert("Вы будете перенаправлены на страницу заявок");
+          }, 1500);
+        } catch (error) {
+          showNotification("Ошибка при сохранении. Попробуйте позже.", "error");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }
+      }
+
+      // Handle cancel
+      function handleCancel() {
+        const hasChanges = checkFormChanges();
+
+        if (hasChanges) {
+          document.getElementById("cancelModal").classList.add("show");
+        } else {
+          cancelAndRedirect();
+        }
+      }
+
+      // Check form changes
+      function checkFormChanges() {
+        const description = document.getElementById("description").value.trim();
+        const problemType = document.getElementById("problemType").value;
+        const priority = document.getElementById("priority").value;
+        const location = document.getElementById("location").value;
+
+        return (
+          description !== "" ||
+          problemType !== "" ||
+          priority !== "" ||
+          location !== "" ||
+          uploadedFiles.length > 0
+        );
+      }
+
+      // Close cancel modal
+      function closeCancelModal() {
+        document.getElementById("cancelModal").classList.remove("show");
+      }
+
+      // Confirm cancel
+      function confirmCancel() {
+        closeCancelModal();
+        cancelAndRedirect();
+      }
+
+      // Cancel and redirect
+      function cancelAndRedirect() {
+        showNotification("Отмена создания заявки...", "info");
+        setTimeout(() => {
+          // window.location.href = '/requests';
+          goBack();
+        }, 500);
+      }
+
+      // Go back
+      function goBack() {
+        if (history.length > 1) {
+          history.back();
+        } else {
+          // window.location.href = '/dashboard';
+          alert("Вы будете перенаправлены на личный кабинет");
+        }
+      }
+
+      // Show notification
+      function showNotification(message, type = "info") {
+        const notification = document.getElementById("notification");
+        notification.textContent = message;
+        notification.className = `notification show ${type}`;
+
+        if (type !== "error") {
+          setTimeout(() => {
+            notification.classList.remove("show");
+          }, 4000);
+        }
+      }
+
+      // Close modal on background click
+      window.addEventListener("click", function (event) {
+        const modal = document.getElementById("cancelModal");
+        if (event.target === modal) {
+          closeCancelModal();
+        }
+      });
+
+      // Prevent losing data on page unload
+      window.addEventListener("beforeunload", function (event) {
+        if (checkFormChanges()) {
+          event.preventDefault();
+          event.returnValue = "";
+        }
+      });
+
+      // Close location list when clicking outside
+      document.addEventListener("click", function (event) {
+        const locationList = document.getElementById("locationList");
+        const locationInput = document.getElementById("location");
+
+        if (!locationInput.contains(event.target)) {
+          locationList.classList.remove("show");
+        }
+      });
+    </script>
+  </body>
+</html>
